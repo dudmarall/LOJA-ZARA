@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Contato</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Playfair Display', serif;
+      background: linear-gradient(135deg, #fdfdfd, #eaeaea);
+      color: #333;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      transition: background-color 0.5s ease, color 0.5s ease;
+    }
+
+    .dark-mode {
+      background: linear-gradient(135deg, #121212, #1e1e1e);
+      color: #eee;
+    }
+
+    header {
+      text-align: center;
+      padding: 40px 20px;
+      animation: fadeInDown 1s ease forwards;
+    }
+
+    header h1 {
+      font-size: 3em;
+      margin: 0;
+      letter-spacing: 2px;
+    }
+
+    .contato {
+      background-color: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 500px;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    .dark-mode .contato {
+      background-color: #1e1e1e;
+      color: #eee;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+
+    input,
+    textarea {
+      padding: 12px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 1em;
+      resize: vertical;
+    }
+
+    textarea {
+      min-height: 120px;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px;
+      background-color: #000;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #333;
+    }
+
+    #charCount {
+      font-size: 0.9em;
+      color: #666;
+      margin-top: 5px;
+    }
+
+    #confirmation {
+      margin-top: 15px;
+      color: green;
+      font-weight: bold;
+      display: none;
+    }
+
+    .top-btn,
+    .mode-btn {
+      position: fixed;
+      right: 20px;
+      padding: 10px 14px;
+      border-radius: 50px;
+      font-size: 1.2em;
+      border: none;
+      cursor: pointer;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    .top-btn {
+      bottom: 30px;
+      background-color: #000;
+      color: #fff;
+    }
+
+    .mode-btn {
+      top: 20px;
+      background-color: #000;
+      color: #fff;
+    }
+
+    .top-btn:hover,
+    .mode-btn:hover {
+      background-color: #333;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <button class="mode-btn" onclick="toggleDarkMode()">🌓</button>
+  <button class="top-btn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">⬆️</button>
+
+  <header>
+    <h1>Fale Conosco</h1>
+  </header>
+
+  <section class="contato">
+    <form id="formulario">
+      <label for="nome">Nome:</label>
+      <input type="text" name="nome" id="nome" required placeholder="Seu nome completo">
+
+      <label for="email">Email:</label>
+      <input type="email" name="email" id="email" required placeholder="seuemail@exemplo.com">
+
+      <label for="mensagem">Mensagem:</label>
+      <textarea name="mensagem" id="mensagem" required placeholder="Escreva sua mensagem..."></textarea>
+      <div id="charCount">0 caracteres</div>
+
+      <button type="submit">Enviar</button>
+      <button type="button" onclick="limparFormulario()">Limpar</button>
+      <div id="confirmation">Mensagem enviada com sucesso!</div>
+    </form>
+  </section>
+
+  <script>
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+    }
+
+    function limparFormulario() {
+      document.getElementById("formulario").reset();
+      document.getElementById("charCount").textContent = "0 caracteres";
+      document.getElementById("confirmation").style.display = "none";
+    }
+
+    document.getElementById("mensagem").addEventListener("input", function () {
+      const count = this.value.length;
+      document.getElementById("charCount").textContent = `${count} caracteres`;
+    });
+
+    document.getElementById("formulario").addEventListener("submit", function (e) {
+      e.preventDefault();
+      document.getElementById("confirmation").style.display = "block";
+    });
+  </script>
+</body>
+
+</html>

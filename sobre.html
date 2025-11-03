@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Sobre Nós</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto&display=swap"
+    rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      background: linear-gradient(135deg, #fdfdfd, #f0f0f0);
+      color: #333;
+      transition: background-color 0.5s ease, color 0.5s ease;
+    }
+
+    .dark-mode {
+      background-color: #121212;
+      color: #eee;
+    }
+
+    header {
+      background-color: #000;
+      color: #fff;
+      padding: 40px 20px;
+      text-align: center;
+      animation: fadeInDown 1s ease forwards;
+    }
+
+    header h1 {
+      font-size: 3em;
+      letter-spacing: 2px;
+      margin: 0;
+    }
+
+    header p {
+      font-family: 'Roboto', sans-serif;
+      font-size: 1.1em;
+      color: #ccc;
+      margin-top: 10px;
+    }
+
+    section {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+      line-height: 1.6;
+    }
+
+    .sobre img,
+    .equipe img {
+      width: 100%;
+      max-width: 600px;
+      display: block;
+      margin: 30px auto;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s ease, filter 0.3s ease;
+    }
+
+    .sobre img:hover,
+    .equipe img:hover {
+      transform: scale(1.05);
+      filter: brightness(1.1);
+    }
+
+    .missao-visao,
+    .depoimentos,
+    .timeline,
+    .equipe,
+    .mapa,
+    .redes {
+      background-color: #f4f4f4;
+      padding: 30px;
+      margin-top: 40px;
+      border-radius: 8px;
+      transition: background-color 0.3s ease;
+    }
+
+    .missao-visao:hover,
+    .equipe:hover,
+    .mapa:hover,
+    .redes:hover {
+      background-color: #eaeaea;
+    }
+
+    .depoimentos blockquote {
+      font-style: italic;
+      margin: 20px 0;
+      padding-left: 20px;
+      border-left: 3px solid #ccc;
+    }
+
+    .depoimentos cite {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+      color: #555;
+    }
+
+    .timeline ul,
+    .equipe ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .timeline li::before {
+      content: "●";
+      position: absolute;
+      left: 0;
+      color: #000;
+    }
+
+    .equipe li {
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .equipe h3 {
+      margin-bottom: 10px;
+    }
+
+    .mapa iframe {
+      width: 100%;
+      height: 300px;
+      border: none;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .redes a {
+      margin-right: 15px;
+      text-decoration: none;
+      font-size: 1.5em;
+      color: #000;
+      transition: color 0.3s ease;
+    }
+
+    .redes a:hover {
+      color: #555;
+    }
+
+    h2 {
+      color: #000;
+      margin-top: 30px;
+    }
+
+    button {
+      position: fixed;
+      right: 20px;
+      background-color: #000;
+      color: #fff;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 50px;
+      font-size: 1em;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      z-index: 1001;
+    }
+
+    button:hover {
+      background-color: #333;
+    }
+
+    #darkToggle {
+      top: 20px;
+    }
+
+    #fontToggle {
+      top: 70px;
+    }
+
+    #hideToggle {
+      top: 120px;
+    }
+
+    #scrollTopBtn {
+      bottom: 80px;
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <button id="darkToggle" onclick="document.body.classList.toggle('dark-mode')">🌓</button>
+  <button id="fontToggle" onclick="alternarFonte()">🔤</button>
+  <button id="hideToggle" onclick="toggleSobre()">📂</button>
+  <button id="scrollTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">⬆️</button>
+
+  <header>
+    <h1>SOBRE NÓS</h1>
+    <p>Moda com propósito, estilo com essência</p>
+  </header>
+
+  <section class="sobre" id="sobre">
+    <p>Somos uma loja virtual inspirada na elegância e sofisticação da ZARA. Nosso propósito é oferecer moda acessível
+      com design refinado, qualidade premium e consciência sustentável. Cada peça é criada para refletir estilo,
+      conforto e autenticidade — valorizando quem você é.</p>
+    <img src="ZARAA.webp" alt="Imagem da loja ZARA">
+  </section>
+
+  <section class="missao-visao">
+    <h2>Missão</h2>
+    <p>Oferecer moda contemporânea com preços justos, sem abrir mão da qualidade, da ética e do estilo.</p>
+    <h2>Visão</h2>
+    <p>Ser referência em moda online no Brasil, promovendo uma experiência de compra elegante, intuitiva e responsável.
+    </p>
+    <h2>Valores</h2>
+    <ul>
+      <li>Estilo com propósito</li>
+      <li>Qualidade e durabilidade</li>
+      <li>Respeito e transparência com o cliente</li>
+      <li>Moda consciente e sustentável</li>
+      <li>Inovação e acessibilidade</li>
+    </ul>
+  </section>
+
+  <section class="depoimentos">
+    <h2>Depoimentos de Clientes</h2>
+    <blockquote>"A qualidade das peças é surpreendente. Me sinto elegante e confortável ao mesmo tempo!"<cite>— Juliana
+        M., São Paulo</cite></blockquote>
+    <blockquote>"A experiência de compra foi impecável. Navegação fácil, entrega rápida e atendimento excelente."<cite>—
+        Rafael T., Belo Horizonte</cite></blockquote>
+    <blockquote>"Moda acessível com cara de luxo. Já virei cliente fiel!"<cite>— Camila F., Curitiba</cite></blockquote>
+  </section>
+
+  <section class="timeline">
+    <h2>Linha do Tempo da Marca</h2>
+    <ul>
+      <li><strong>2020:</strong> Lançamento da loja virtual com foco em moda feminina.</li>
+      <li><strong>2021:</strong> Expansão para moda masculina e acessórios.</li>
+      <li><strong>2022:</strong> Parcerias com influenciadores e campanhas sustentáveis.</li>
+      <li><strong>2023:</strong> Reconhecimento como uma das marcas emergentes no e-commerce brasileiro.</li>
+      <li><strong>2024:</strong> Lançamento do app mobile e programa de fidelidade.</li>
+      <li><strong>2025:</strong> Mais de 500 mil clientes atendidos em todo o Brasil.</li>
+    </ul>
+  </section>
+
+  <section class="equipe">
+    <h2>Nossa Equipe</h2>
+    <ul>
+      <li>
+        <img src="fernanda-lima-desfila-para-a-cantao-no-fashion-rio-verao-2011-29052010-1275165726543_540x300.jpg"
+          alt="Fernanda - Diretora Criativa">
+        <h3>Fernanda Lima</h3>
+        <p>Diretora Criativa</p>
+      </li>
+      <li>
+        <img src="carlos-mendes-01.jpg" alt="Carlos - Gerente de Produto">
+        <h3>Carlos Mendes</h3>
+        <p>Gerente de Produto</p>

@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Carrinho de Compras</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    body {
+      font-family: 'Segoe UI', 'Roboto', sans-serif;
+      background-color: #fdfaf6;
+      color: #a36200;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #1c1c1c;
+      color: #ffffff;
+      padding: 25px;
+      text-align: center;
+      font-size: 1.8em;
+      letter-spacing: 1px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      font-weight: bold;
+    }
+
+    .carrinho {
+      max-width: 900px;
+      margin: 50px auto;
+      background: #fff;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(160, 10, 10, 0.1);
+      position: relative;
+    }
+
+    .selecionar {
+      display: block;
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(90deg, #000000, #b8860b);
+      color: #fff;
+      font-size: 1.1em;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      margin-bottom: 25px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .selecionar:hover {
+      transform: scale(1.03);
+    }
+
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(253, 250, 246, 0.95);
+      backdrop-filter: blur(3px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      z-index: 999;
+      overflow-y: auto;
+    }
+
+    .overlay h2 {
+      margin-bottom: 25px;
+      color: #000000;
+      font-size: 1.6em;
+    }
+
+    .produtos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+      width: 100%;
+      max-width: 800px;
+    }
+
+    .produto {
+      border: 2px solid #000000;
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+      background-color: #fff;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .produto:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+      cursor: pointer;
+    }
+
+    .produto img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .produto h3 {
+      font-size: 1.1em;
+      margin: 10px 0 5px;
+      color: #333;
+    }
+
+    .produto p {
+      font-size: 1em;
+      margin-bottom: 10px;
+      color: #666;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      padding: 14px;
+      border-bottom: 1px solid #ccc;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.05em;
+    }
+
+    .remover {
+      background: none;
+      border: none;
+      color: #000000;
+      font-size: 0.95em;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .total {
+      text-align: right;
+      font-size: 1.3em;
+      margin-top: 25px;
+      font-weight: bold;
+      color: #1c1c1c;
+    }
+
+    .finalizar {
+      display: block;
+      width: 100%;
+      padding: 18px;
+      background: linear-gradient(90deg, #000000, #b8860b);
+      color: white;
+      font-size: 1.2em;
+      font-weight: bold;
+      border: none;
+      border-radius: 10px;
+      margin-top: 35px;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+      transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .finalizar:hover {
+      transform: scale(1.04);
+      background-color: #000000;
+    }
+
+    .fechar {
+      margin-top: 25px;
+      background: none;
+      border: none;
+      font-size: 1em;
+      text-decoration: underline;
+      cursor: pointer;
+      color: #b8860b;
+    }
+
+    #pagamento h3 {
+      color: #070501;
+      font-size: 1.3em;
+    }
+
+    #formularioPagamento input {
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 1em;
+    }
+
+    @media (max-width: 600px) {
+      .produtos {
+        grid-template-columns: 1fr;
+      }
+
+      .carrinho {
+        margin: 20px;
+        padding: 25px;
+
+        #agradecimento {
+          animation: fadeInUp 1s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+          0% {
+            opacity: 0;
+            transform: translateY(30px);
+          }
+
+          100% {
+            opacity: 1;
+            transform: translateY(0);
+
+            body {
+              background: linear-gradient(-45deg, #fdf6e3, #fff8dc, #f5f5dc, #fdfaf6);
+              background-size: 400% 400%;
+              animation: gradientMove 15s ease infinite;
+            }
+
+            @keyframes gradientMove {
+              0% {
+                background-position: 0% 50%;
+              }
+
+              50% {
+                background-position: 100% 50%;
+              }
+
+              100% {
+                background-position: 0% 50%;
+              }
+            }
+          }
+        }
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>🛒 Carrinho de Compras</h1>
+  </header>
+
+  <section class="carrinho">
+    <button class="selecionar" onclick="abrirOverlay()">Selecionar Itens da coleção</button>
+
+    <div class="overlay" id="overlay">
+      <h2>Escolha seus produtos</h2>
+      <div class="produtos">
+        <div class="produto" onclick="adicionarProduto('Blazer Feminino Oversized', 399.90)">
+          <img src="BLAZER.webp" alt="Blazer Feminino">
+          <h3>Blazer Feminino Oversized</h3>
+          <p>R$ 399,90</p>
+        </div>
+        <div class="produto" onclick="adicionarProduto('Calça Wide Leg Jeans', 259.90)">
+          <img src="WIDE LEG.webp" alt="Calça Wide Leg">
+          <h3>Calça Wide Leg Jeans</h3>
+          <p>R$ 259,90</p>
+        </div>
+        <div class="produto" onclick="adicionarProduto('Camisa Masculina Linho', 199.90)">
+          <img src="CAMISA LINHO.webp" alt="Camisa Masculina">
+          <h3>Camisa Masculina Linho</h3>
+          <p>R$ 199,90</p>
+        </div>
+        <div class="produto" onclick="adicionarProduto('Vestido Midi Floral', 349.90)">
+          <img src="MIDI FLORAL.webp" alt="Vestido Midi">
+          <h3>Vestido Midi Floral</h3>
+          <p>R$ 349,90</p>
+        </div>
+        <div class="produto" onclick="adicionarProduto('Jaqueta Couro Clássica', 499.90)">
+          <img src="JAQUETA.webp" alt="Jaqueta Couro">
+          <h3>Jaqueta Couro Clássica</h3>
+          <p>R$ 499,90</p>
+        </div>
+      </div>
+      <button class="fechar" onclick="fecharOverlay()">Fechar</button>
+    </div>
+
+    <ul id="listaProdutos"></ul>
+    <p class="total" id="total">Total: R$ 0,00</p>
+    <button class="finalizar" onclick="finalizarCompra()">Finalizar Compra</button>
+
+    <div id="pagamento" style="display:none; margin-top:30px;">
+      <h3>Escolha o método de pagamento:</h3>
+      <button onclick="selecionarMetodo('Pix')" style="margin-right:10px;">Pagar com Pix</button>
+      <button onclick="selecionarMetodo('Cartão')">Pagar com Cartão</button>
+      <div id="formularioPagamento" style="margin-top:20px;"></div>
+    </div>
+  </section>
+  <button onclick="enviarWhatsApp()" style="margin-top:20px;">
+    <i class="fab fa-whatsapp" style="color:#25D366;"></i> Enviar Comprovante via WhatsApp
+  </button>
+  <script>
+    let total = 0;
+    let carrinho = [];
+
+    function abrirOverlay() {
+      document.getElementById('overlay').style.display = 'flex';
+    }
+
+    function fecharOverlay() {
+      document.getElementById('overlay').style.display = 'none';
+    }
+
+    function adicionarProduto(nome, preco) {
+      const lista = document.getElementById('listaProdutos');
+      const item = document.createElement('li');
+
+      const texto = document.createElement('span');
+      texto.textContent = `${nome} - R$ ${preco.toFixed(2)}`;
+
+      const remover = document.createElement('button');
+      remover.textContent = 'Remover';
+      remover.className = 'remover';
+      remover.onclick = function () {
+        lista.removeChild(item);
+        total -= preco;
+        carrinho = carrinho.filter(p => p.nome !== nome || p.preco !== preco);
+        atualizarTotal();
+        salvarCarrinho();
+      };
+
+      item.appendChild(texto);
+      item.appendChild(remover);
+      lista.appendChild(item);
+
+      total += preco;
+      carrinho.push({ nome, preco });
+      atualizarTotal();
+      salvarCarrinho();
+      fecharOverlay();
+    }
+
+    function atualizarTotal() {
+      document.getElementById('total').textContent = `Total: R$ ${total.toFixed(2)}`;
+    }
+
+    function salvarCarrinho() {
+      localStorage.setItem('carrinho', JSON.stringify(carrinho));
+    }
+
+    function carregarCarrinho() {
+      const lista = document.getElementById('listaProdutos');
+      const dados = localStorage.getItem('carrinho');
+      if (dados) {
+        carrinho = JSON.parse(dados);
+        carrinho.forEach(({ nome, preco }) => {
+          const item = document.createElement('li');
+          const texto = document.createElement('span');
+          texto.textContent = `${nome} - R$ ${preco.toFixed(2)}`;
+
+          const remover = document.createElement('button');
+          remover.textContent = 'Remover';
+          remover.className = 'remover';
+          remover.onclick = function () {
+            lista.removeChild(item);
+            total -= preco;
+            carrinho = carrinho.filter(p => p.nome !== nome || p.preco !== preco);
+            atualizarTotal();
+            salvarCarrinho();
+          };
+
+          item.appendChild(texto);
+          item.appendChild(remover);
+          lista.appendChild(item);
+
+          total += preco;
+        });
+        atualizarTotal();
+      }
+    }
+
+    function finalizarCompra() {
+      if (total === 0) {
+        alert('Seu carrinho está vazio!');
+        return;
+      }
+      document.getElementById('pagamento').style.display = 'block';
+    }
+
+    function selecionarMetodo(metodo) {
+      const form = document.getElementById('formularioPagamento');
+      form.innerHTML = `
+      <h4>Pagamento via ${metodo}</h4>
+      <label>Nome completo:</label><br>
+      <input type="text" id="nomeCliente" style="width:100%; padding:8px; margin-bottom:10px;"><br>
+      ${metodo === 'Cartão' ? `
+        <label>Número do cartão:</label><br>
+        <input type="text" id="numeroCartao" style="width:100%; padding:8px; margin-bottom:10px;"><br>
+        <label>Validade:</label><br>
+        <input type="text" id="validadeCartao" placeholder="MM/AA" style="width:100%; padding:8px; margin-bottom:10px;"><br>
+      ` : `
+        <label>Chave Pix:</label><br>
+        <input type="text" id="chavePix" style="width:100%; padding:8px; margin-bottom:10px;"><br>
+      `}
+      <button onclick="confirmarPagamento('${metodo}')">Confirmar e Gerar Comprovante</button>
+    `;
+    }
+    function confirmarPagamento(metodo) {
+      const nome = document.getElementById('nomeCliente').value.trim();
+      if (!nome) {
+        document.getElementById('agradecimento').style.display = 'block';
+        return;
+      }
+      function enviarWhatsApp() {
+        const nome = document.getElementById('nomeCliente').value.trim();
+        const mensagem = encodeURIComponent(`Olá, ${nome}! Obrigado pela compra. Seu comprovante foi gerado com sucesso.`);
+        const numero = '5531999999999'; // Substitua pelo número de destino com DDI
+        window.open(`https://wa.me/${numero}?text=${mensagem}`, '_blank');
+      }
+      const resumo = carrinho.map(p => `${p.nome} - R$ ${p.preco.toFixed(2)}`).join('\n');
+      const
+        { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(16);
+      doc.text("Comprovante de Compra", 20, 20);
+
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(12);
+      doc.text(`Cliente: ${nome}`, 20, 30);
+      doc.text(`Método de Pagamento: ${metodo}`, 20, 40);
+      doc.text("Itens:", 20, 50);
+
+      const linhas = resumo.split('\n');
+      let y = 60;
+      linhas.forEach(linha => {
+        doc.text(linha, 20, y);
+        y += 10;
+      });
+
+      doc.text(`Total: R$ ${total.toFixed(2)}`, 20, y + 10);
+
+      doc.save("comprovante_compra.pdf");
+
+      alert("Pagamento confirmado! O comprovante foi gerado.");
+      carrinho = [];
+      total = 0;
+      document.getElementById('listaProdutos').innerHTML = '';
+      atualizarTotal();
+      salvarCarrinho();
+      document.getElementById('pagamento').style.display = 'none';
+      document.getElementById('formularioPagamento').innerHTML = '';
+    }
+
+    window.onload = carregarCarrinho;
+    function enviarWhatsApp() {
+      const nome = document.getElementById('nomeCliente').value.trim();
+      const mensagem = encodeURIComponent(`Olá, ${nome}! Obrigado pela compra. Seu comprovante foi gerado com sucesso.`);
+      const numero = '5531999999999'; // Substitua pelo número de destino com DDI
+      window.open(`https://wa.me/${numero}?text=${mensagem}`, '_blank');
+    }
+  </script>
+</body>
+
+</html>

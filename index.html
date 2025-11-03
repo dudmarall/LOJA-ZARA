@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZARA Brasil</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;600&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --cor-fundo: #ffffff;
+      --cor-texto: #111;
+      --cor-destaque: #bfa46f;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--cor-fundo);
+      color: var(--cor-texto);
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    .dark-mode {
+      --cor-fundo: #111;
+      --cor-texto: #eee;
+    }
+
+    header {
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      margin: 0;
+      letter-spacing: 2px;
+      color: var(--cor-texto);
+      animation: fadeIn 1.5s ease forwards;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      padding: 15px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+      background-color: rgba(255, 255, 255, 0.8);
+      border-bottom: 1px solid #ddd;
+    }
+
+    .dark-mode nav {
+      background-color: rgba(0, 0, 0, 0.6);
+    }
+
+    nav a {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1em;
+      text-decoration: none;
+      color: var(--cor-texto);
+      position: relative;
+      padding: 8px 12px;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      height: 2px;
+      background-color: var(--cor-destaque);
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .toggle-theme {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      z-index: 1100;
+    }
+
+    .centered-image {
+      text-align: center;
+      margin: 40px 0;
+    }
+
+    .centered-image img,
+    .section img,
+    #carousel img {
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+      width: 100%;
+      max-width: 400px;
+      height: 500px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .centered-image img:hover,
+    .section img:hover,
+    #carousel img:hover {
+      transform: scale(1.03);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    }
+
+    .section {
+      padding: 40px 20px;
+      text-align: center;
+      animation: fadeInSection 1s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInSection {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    footer {
+      background-color: #f8f8f8;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+      color: #777;
+    }
+  </style>
+</head>
+
+<body>
+  <button class="toggle-theme" onclick="document.body.classList.toggle('dark-mode')"
+    title="Alternar modo escuro">🌓</button>
+
+  <header>
+    <h1>ZARA</h1>
+  </header>
+
+  <nav>
+    <a href="coleçao.html">Coleção</a>
+    <a href="produtos.html">Produtos</a>
+    <a href="contato.html">Contato</a>
+    <a href="carrinho.html">Carrinho</a>
+    <a href="sobre.html">Sobre</a>
+    <a href="colab.html">Colab</a>
+  </nav>
+
+  <nav aria-label="breadcrumb" style="font-size: 0.9em; padding: 10px 20px; background-color: #f0f0f0;">
+    <span>Você está em: <a href="index.html">Home</a> > <strong>Nova Coleção</strong></span>
+  </nav>
+
+  <div class="centered-image"><img src="modelo5.webp" alt="Modelo usando blazer da nova coleção ZARA" /></div>
+  <div class="centered-image"><img src="modelo6.jpg" alt="Modelo com vestido branco da coleção ZARA" /></div>
+  <div class="centered-image"><img src="modelo7.webp" alt="Modelo com casaco de inverno ZARA" /></div>
+
+  <div style="position:relative; overflow:hidden; width:100%; max-width:1000px; margin:40px auto;">
+    <h3 style="text-align:center; font-family:'Playfair Display',serif;">Carrossel de Destaques</h3>
+    <div id="carousel" style="display:flex; transition:transform 0.5s ease;">
+      <img src="1701766309-vestido-negro-zara-2-656ee48c7501f.avif" alt="Vestido preto ZARA" />
+      <img src="Irina-Shayk-Zara-New-Sensuality-2022-Photoshoot0333333.jpg" alt="Irina Shayk para ZARA" />
+      <img src="Irina-Shayk-Zara-New-Sensuality-2022-Photoshoot05.jpg" alt="Editorial ZARA Sensuality" />
+    </div>
+    <button onclick="prevSlide()"
+      style="position:absolute; top:50%; left:10px; transform:translateY(-50%); background:#000; color:#fff; border:none; padding:10px; border-radius:50%;">◀</button>
+    <button onclick="nextSlide()"
+      style="position:absolute; top:50%; right:10px; transform:translateY(-50%); background:#000; color:#fff; border:none; padding:10px; border-radius:50%;">▶</button>
+  </div>
+
+  <div class="section" style="background-color:#fff;">
+    <h3>Vitrine Temática: Outono/Inverno</h3>
+    <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:20px;">
+      <div style="width:300px; border:1px solid #eee; border-radius:8px; padding:10px;">
+        <img src="R.jpg" alt="Casaco Minimalista" />
+        <p style="margin:10px 0;">Casaco Minimalista</p>
+      </div>
+      <div style="width:300px; border:1px solid #eee; border-radius:8px; padding:10px;">
+        <img src="bota.webp" alt="Bota de Couro" />
+        <p style="margin:10px 0;">Bota de Couro</p>
+      </div>
+      <div style="width:300px; border:1px solid #eee; border-radius:8px; padding:10px;">
+        <img src="vestido branco.webp" alt="Vestido Branco" />
+        <p style="margin:10px 0;">Vestido Branco</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" style="background-color:#fafafa;">
+    < <div class="section" style="background-color:#fafafa;">
+      <h3>Look do Dia</h3>
+      <p>Descubra combinações exclusivas para inspirar seu estilo.</p>
+      <div style="display:flex; justify-content:center; gap:30px; flex-wrap:wrap; margin-top:20px;">
+        <div
+          style="width:300px; background:#fff; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.1); padding:15px;">
+          <img src="casual.webp" alt="Look Casual" />
+          <h4 style="margin:10px 0;">Casual Urbano</h4>
+          <p style="font-size:0.9em; color:#555;">Conforto e estilo para o dia a dia com peças versáteis e modernas.</p>
+        </div>
+        <div
+          style="width:300px; background:#fff; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.1); padding:15px;">
+          <img src="16982371783397.jpg" alt="Look Elegante" />
+          <h4 style="margin:10px 0;">Elegância Moderna</h4>
+          <p style="font-size:0.9em; color:#555;">Sofisticação com cortes retos, tecidos nobres e tons neutros.</p>
+        </div>
+      </div>
+  </div>
+
+  <footer>
+    &copy; 2025 ZARA Brasil. Todos os direitos reservados.
+  </footer>
+
+  <script>
+    function buscarProduto(event) {
+      event.preventDefault();
+      window.location.href = "colecao.html";
+    }
+
+    let currentIndex = 0;
+    const carousel = document.getElementById('carousel');
+    const slides = carousel.children;
+
+    function showSlide(index) {
+      const width = slides[0].clientWidth;
+      carousel.style.transform = `translateX(-${width * index}px)`;
+    }
+
+    function nextSlide() {
+      currentIndex = (currentIndex + 1) % slides.length;
+      showSlide(currentIndex);
+    }
+
+    function prevSlide() {
+      currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+      showSlide(currentIndex);
+    }
+
+    setInterval(nextSlide, 5000);
+
+    // Animação ao rolar
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = 1;
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, {
+      threshold: 0.1
+    });
+
+    document.querySelectorAll('.section').forEach(section => {
+      section.style.opacity = 0;
+      section.style.transform = 'translateY(30px)';
+      observer.observe(section);
+    });
+  </script>
+</body>
+
+</html>

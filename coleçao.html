@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Coleção ZARA</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Roboto&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Roboto', sans-serif;
+      background-color: #fff;
+      color: #000;
+    }
+
+    header {
+      background-color: #fff;
+      padding: 30px;
+      text-align: center;
+      border-bottom: 1px solid #eee;
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3em;
+      margin: 0;
+      letter-spacing: 1px;
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+      padding: 15px;
+      font-size: 1.2em;
+      border-bottom: 1px solid #eee;
+      background-color: #fafafa;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #000;
+      font-weight: 500;
+      font-family: 'Playfair Display', serif;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #555;
+    }
+
+    .section {
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .section h2 {
+      font-size: 2em;
+      margin-bottom: 30px;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      padding: 0 20px;
+    }
+
+    .product-card {
+      border: 1px solid #eee;
+      border-radius: 8px;
+      padding: 15px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s ease;
+      animation: fadeInCard 0.8s ease forwards;
+    }
+
+    .product-card:hover {
+      transform: scale(1.02);
+    }
+
+    .product-card img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      margin-bottom: 15px;
+    }
+
+    .product-card h3 {
+      font-size: 1.2em;
+      margin: 10px 0;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .product-card p {
+      font-size: 1em;
+      color: #555;
+      margin-bottom: 10px;
+    }
+
+    .product-card button {
+      background-color: #000;
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.9em;
+      transition: background-color 0.3s ease;
+    }
+
+    .product-card button:hover {
+      background-color: #333;
+    }
+
+    @keyframes fadeInCard {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    footer {
+      background-color: #f8f8f8;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9em;
+      color: #777;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Coleção ZARA</h1>
+  </header>
+
+  <nav>
+    <a href="coleçao.html">Coleção</a>
+    <a href="produtos.html">Produtos</a>
+    <a href="contato.html">Contato</a>
+    <a href="carrinho.html">Carrinho</a>
+    <a href="sobre.html">Sobre</a>
+    <a href="colab.html">Colab</a>
+  </nav>
+
+  <section class="section">
+    <h2>ITENS DA ULTIMA COLEÇÃO MAIS PEDIDOS</h2>
+    <div class="products">
+      <div class="product-card">
+        <img src="BLAZER.webp" alt="Blazer Feminino" loading="lazy">
+        <h3>Blazer Feminino Oversized</h3>
+        <p>R$ 399,90</p>
+        <button aria-label="Comprar Blazer Feminino Oversized">Comprar</button>
+      </div>
+      <div class="product-card">
+        <img src="WIDE LEG.webp" alt="Calça Wide Leg" loading="lazy">
+        <h3>Calça Wide Leg Jeans</h3>
+        <p>R$ 259,90</p>
+        <button aria-label="Comprar Calça Wide Leg Jeans">Comprar</button>
+      </div>
+      <div class="product-card">
+        <img src="CAMISA LINHO.webp" alt="Camisa Masculina" loading="lazy">
+        <h3>Camisa Masculina Linho</h3>
+        <p>R$ 199,90</p>
+        <button aria-label="Comprar Camisa Masculina Linho">Comprar</button>
+      </div>
+      <div class="product-card">
+        <img src="MIDI FLORAL.webp" alt="Vestido Midi" loading="lazy">
+        <h3>Vestido Midi Floral</h3>
+        <p>R$ 349,90</p>
+        <button aria-label="Comprar Vestido Midi Floral">Comprar</button>
+      </div>
+      <div class="product-card">
+        <img src="JAQUETA.webp" alt="Jaqueta Couro" loading="lazy">
+        <h3>Jaqueta Couro Classica</h3>
+        <p>R$ 499,90</p>
+        <button aria-label="Comprar Jaqueta Couro Classica">Comprar</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2025 ZARA Brasil. Todos os direitos reservados.
+  </footer>
+
+  <script>
+    const carrinho = [];
+
+    function adicionarAoCarrinho(nome, preco) {
+      carrinho.push({ nome, preco });
+      alert(`${nome} foi adicionado ao carrinho!`);
+      atualizarCarrinho();
+    }
+
+    function atualizarCarrinho() {
+      localStorage.setItem('carrinhoZARA', JSON.stringify(carrinho));
+    }
+
+    document.querySelectorAll('.product-card button').forEach((botao) => {
+      botao.addEventListener('click', () => {
+        const card = botao.closest('.product-card');
+        const nome = card.querySelector('h3').textContent;
+        const preco = card.querySelector('p').textContent.replace('R$ ', '').replace(',', '.');
+        adicionarAoCarrinho(nome, parseFloat(preco));
+      });
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>ZARA ✕ Colab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background-color: #fafafa;
+      color: #222;
+    }
+
+    header, nav, footer {
+      text-align: center;
+      padding: 20px;
+    }
+
+    header {
+      background-color: #000;
+      color: #fff;
+    }
+
+    nav {
+      background-color: #f8f8f8;
+      border-bottom: 1px solid #eee;
+    }
+
+    nav a {
+      margin: 0 15px;
+      text-decoration: none;
+      color: #000;
+      font-weight: 500;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .section {
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .section h2 {
+      font-size: 2.8em;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .section p {
+      max-width: 700px;
+      margin: 0 auto 40px;
+      font-size: 1.1em;
+      color: #555;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .card {
+      border: 1px solid #eee;
+      border-radius: 8px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+    }
+
+    .card img {
+      width: 100%;
+      border-radius: 6px;
+      margin-bottom: 15px;
+    }
+
+    .card h3 {
+      font-size: 1.3em;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 0.95em;
+      color: #666;
+    }
+
+    .card button {
+      margin-top: 15px;
+      padding: 10px 16px;
+      background-color: #000;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+    }
+
+    .filtros {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .filtros button {
+      margin: 0 10px;
+      padding: 8px 14px;
+      background-color: #ddd;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .filtros button:hover {
+      background-color: #bbb;
+    }
+
+    #carrinho-info {
+      margin-top: 20px;
+      font-size: 1em;
+      color: #333;
+    }
+
+    #finalizar-compra {
+      margin-top: 10px;
+      padding: 10px 16px;
+      background-color: #28a745;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    footer {
+      background-color: #f8f8f8;
+      font-size: 0.9em;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ZARA ✕ Parcerias Exclusivas</h1>
+  </header>
+
+  <nav>
+    <a href="#">Coleção</a>
+    <a href="#">Produtos</a>
+    <a href="#">Contato</a>
+    <a href="#">Carrinho</a>
+    <a href="#">Sobre</a>
+    <a href="#">Colab</a>
+  </nav>
+
+  <section class="section">
+    <h2>Moda em Colaboração</h2>
+    <p>Descubra a fusão entre ZARA e ícones da moda internacional — Balmain e Jacquemus. Uma coleção limitada com design autoral e atitude global.</p>
+
+    <div class="filtros">
+      <button onclick="filtrar('Balmain')">Balmain</button>
+      <button onclick="filtrar('Jacquemus')">Jacquemus</button>
+      <button onclick="filtrar('')">Todos</button>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <img src="fusao.jpg" alt="ZARA x Balmain">
+        <h3>ZARA x Balmain</h3>
+        <p>Alfaiataria refinada com cortes esculturais e detalhes dourados.</p>
+        <button onclick="adicionarProduto('ZARA x Balmain', 599.90)">Comprar</button>
+      </div>
+      <div class="card">
+        <img src="1645301770070787-0.jpg" alt="ZARA x Jacquemus">
+        <h3>ZARA x Jacquemus</h3>
+        <p>Minimalismo sensual com tecidos naturais e silhuetas mediterrâneas.</p>
+        <button onclick="adicionarProduto('ZARA x Jacquemus', 499.90)">Comprar</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Bastidores da Colab</h2>
+    <p>Conheça os bastidores das colaborações e o processo criativo por trás das coleções exclusivas.</p>
+
+    <div class="grid">
+      <div class="card">
+        <img src="balmain.webp" alt="Entrevista Balmain">
+        <h3>Entrevista com Olivier Rousteing</h3>
+        <p>O diretor criativo da Balmain compartilha sua visão sobre democratizar o luxo e como a parceria com ZARA trouxe sofisticação acessível ao público global.</p>
+      </div>
+      <div class="card">
+        <img src="simon.jpg" alt="Jacquemus Processo Criativo">
+        <h3>Processo Criativo Jacquemus</h3>
+        <p>Simon Porte Jacquemus revela como elementos da natureza e da vida mediterrânea inspiraram a criação de peças leves, sensuais e minimalistas para a colaboração com ZARA.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 ZARA ✕ Colab. Todos os direitos reservados.</p>
+    <div id="carrinho-info">
+      <strong>Total no carrinho:</strong> <span id="carrinho-total">R$ 0,00</span><br>
+      <button id="finalizar-compra" onclick="finalizarCompra()">Finalizar Compra</button>
+    </div>
+  </footer>
+
+  <script>
+    let carrinho = [];
+
+    function adicionarProduto(nome, preco) {
+      carrinho.push({ nome, preco });
+      atualizarCarrinho();
+    }
+
+    function atualizarCarrinho() {
+      const total = carrinho.reduce((acc, item) => acc + item.preco, 0);
+      document.getElementById('carrinho-total').textContent = `R$ ${total.toFixed(2)}`;
+    }
+
+    function filtrar(marca) {
+      document.querySelectorAll('.card').forEach(card => {
+        card.style.display = card.innerText.includes(marca) || marca === '' ? 'block' : 'none';
+      });
+    }
+
+    function finalizarCompra() {
+      if (carrinho.length === 0) {
+        alert("Seu carrinho está vazio.");
+        return;
+      }
+
+      let resumo = "Você está comprando:\n\n";
+      carrinho.forEach(item => {
+        resumo += `• ${item.nome} - R$ ${item.preco.toFixed(2)}\n`;
+      });
+
+      const total = carrinho.reduce((acc, item) => acc + item.preco, 0);
+      resumo += `\nTotal: R$ ${total.toFixed(2)}\n\nObrigado pela sua compra!`;
+
+      alert(resumo);
+      carrinho = [];
+      atualizarCarrinho();
+    }
+
+    window.onload = atualizarCarrinho;
+  </script>
+</body>
+</html>
